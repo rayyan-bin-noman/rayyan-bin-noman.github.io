@@ -1,0 +1,13 @@
+{
+  "name": "لائبریری، قرآن اکیڈمی کورنگی",
+  "short_name": "لائبریری",
+  "description": "قرآن اکیڈمی کورنگی کی لائبریری: کتابیں، شیلف اور فہرستیں",
+  "lang": "ur", "dir": "rtl",
+  "id": "/qak-library/", "start_url": "./", "scope": "./",
+  "display": "standalone", "background_color": "#ffffff", "theme_color": "#2f7a3b",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-mask.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

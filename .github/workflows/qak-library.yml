@@ -15,21 +15,25 @@ jobs:
         run: |
           python3 - <<'PY'
           import datetime, json, urllib.request
-          url = "https://hslghqxudofayxedykwn.supabase.co/rest/v1/library_changes?select=id,at,book&order=id&limit=1000&offset="
-          key = "sb_publishable_D9pEtdKbbCkMS3dHPR8YLw_8I2rvbVR"  # public by design: it can only read
-          rows = []
-          while True:
-              part = json.load(urllib.request.urlopen(urllib.request.Request(url + str(len(rows)), headers={"apikey": key}), timeout=60))
-              rows += part
-              if len(part) < 1000:
-                  break
+          base = "https://hslghqxudofayxedykwn.supabase.co/rest/v1/"
+          key = "sb_publishable_D9pEtdKbbCkMS3dHPR8YLw_8I2rvbVR"  # public by design: it can only read what every reader sees
+          def read(what):
+              rows = []
+              while True:
+                  url = f"{base}{what}&order=id&limit=1000&offset={len(rows)}"
+                  part = json.load(urllib.request.urlopen(urllib.request.Request(url, headers={"apikey": key}), timeout=60))
+                  rows += part
+                  if len(part) < 1000:
+                      return rows
+          rows = read("library_changes?select=id,at,book")
+          lists = {r.pop("id"): r for r in read("library_lists?select=id,at,name,note,books")}
           path = "qak-library/data.json"
           old = json.load(open(path, encoding="utf-8"))
           new = {r["id"]: {"at": r["at"], "book": r["book"]} for r in rows}
           today = datetime.date.today()
           # an unchanged list is saved again once a month, because GitHub stops schedules in a quiet repository
-          if new != old["changes"] or (today - datetime.date.fromisoformat(old["saved"])).days >= 30:
-              json.dump({"saved": today.isoformat(), "changes": new}, open(path, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+          if new != old["changes"] or lists != old.get("lists") or (today - datetime.date.fromisoformat(old["saved"])).days >= 30:
+              json.dump({"saved": today.isoformat(), "changes": new, "lists": lists}, open(path, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
           PY
           if ! git diff --quiet; then
             git config user.name "github-actions[bot]"
