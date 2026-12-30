@@ -351,6 +351,7 @@ dialog[data-name=book] header{background:var(--wash);padding:0 0 0 10px;border:0
 @media (max-width:620px){[lang=en] .strip{font-size:12.5px;white-space:nowrap}[lang=en] h1{font-size:19px}[lang=en] h1 span{font-size:14px}[lang=en] .scope select{padding:0 28px 0 10px;background-position:calc(100% - 8px) 50%!important}
   .tiles{grid-template-columns:1fr 1fr}.cover{width:92px}.bars button{grid-template-columns:minmax(110px,46%) 1fr 34px;gap:8px}}
 .p-report .tiles{grid-template-columns:repeat(4,1fr)}.p-report .copies{max-height:none;overflow:visible}.p-report li,.p-report .bars button{break-inside:avoid}.p-report .bars button{width:100%}
+.bad-rows .which{color:var(--muted)}
 
 </style>
 </head>
@@ -2167,7 +2168,7 @@ function reviewImport(rows, name, chosen) {
       ${line("change", p.change.length, tr`${n(p.change.length)} موجود کتابوں کی تفصیل بدلے گی`, example(p.change))}
       ${line("twin", p.twin.length, tr`${n(p.twin.length)} کتابیں پہلے سے موجود لگتی ہیں، پھر بھی شامل کریں`, example(p.twin.map((b) => ["", b])))}</div>
       ${p.same ? `<p class="hint">${tr`${n(p.same)} کتابیں پہلے سے ایسی ہی ہیں۔`}</p>` : ""}
-      ${p.bad.length ? `<details class="bad-rows" open><summary>${tr`${n(p.bad.length)} سطریں نہیں آئیں گی`}</summary><ul>${p.bad.slice(0, 50).map((x) => `<li>${tr`سطر ${n(x.line)}: ${x.why}`} ${x.title ? uw(x.title) : ""}</li>`).join("")}</ul></details>` : ""}` : `<p class="lead">${tr("بتائیں کہ کون سا کالم کس چیز کا ہے۔ کم از کم عنوان ضروری ہے۔")}</p>`}
+      ${p.bad.length ? `<details class="bad-rows" open><summary>${tr`${n(p.bad.length)} سطریں نہیں آئیں گی`}</summary><ul>${p.bad.slice(0, 50).map((x) => `<li>${tr`سطر ${n(x.line)}: ${x.why}`} ${x.title ? `<span class="which">(${uw(x.title)})</span>` : ""}</li>`).join("")}</ul></details>` : ""}` : `<p class="lead">${tr("بتائیں کہ کون سا کالم کس چیز کا ہے۔ کم از کم عنوان ضروری ہے۔")}</p>`}
      <details class="help" ${ready ? "" : "open"}><summary>${tr("کالم بدلیں")}</summary><div class="form cols">${COLUMNS.map(([label, k]) => `<label><span>${tr(label)}</span><select data-col="${k}"><option value="">—</option>${heads.map((h, i) => `<option value="${i}" ${map[k] === i ? "selected" : ""}>${esc(tidy(h) || i + 1)}</option>`).join("")}</select></label>`).join("")}</div></details>`,
     `<button type="button" class="btn" id="importGo" ${ready && p.add.length + p.change.length + p.twin.length ? "" : "disabled"}>${tr("محفوظ کریں")}</button><button type="button" data-do="import">${tr("دوسری فائل")}</button>`);
   $("dlg").querySelector(".cols").addEventListener("change", () => {
