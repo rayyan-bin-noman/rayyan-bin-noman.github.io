@@ -1,0 +1,39 @@
+# Keeps a daily copy of the library's changes beside the page. The same read keeps the free database awake.
+name: QAK library daily copy
+on:
+  schedule:
+    - cron: "17 1,13 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  copy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read the changes and keep them
+        run: |
+          python3 - <<'PY'
+          import datetime, json, urllib.request
+          url = "https://hslghqxudofayxedykwn.supabase.co/rest/v1/library_changes?select=id,at,book&order=id&limit=1000&offset="
+          key = "sb_publishable_D9pEtdKbbCkMS3dHPR8YLw_8I2rvbVR"  # public by design: it can only read
+          rows = []
+          while True:
+              part = json.load(urllib.request.urlopen(urllib.request.Request(url + str(len(rows)), headers={"apikey": key}), timeout=60))
+              rows += part
+              if len(part) < 1000:
+                  break
+          path = "qak-library/data.json"
+          old = json.load(open(path, encoding="utf-8"))
+          new = {r["id"]: {"at": r["at"], "book": r["book"]} for r in rows}
+          today = datetime.date.today()
+          # an unchanged list is saved again once a month, because GitHub stops schedules in a quiet repository
+          if new != old["changes"] or (today - datetime.date.fromisoformat(old["saved"])).days >= 30:
+              json.dump({"saved": today.isoformat(), "changes": new}, open(path, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+          PY
+          if ! git diff --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -qam "Library: daily copy of the changes"
+            git push -q
+          fi
