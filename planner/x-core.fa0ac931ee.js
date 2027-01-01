@@ -58,10 +58,12 @@ function features() {
 
 // ---------- lines added to the activity form, all under «مزید» ----------
 const LVL = A.LVL = ['', 'مرکز / انجمن', 'حلقہ / کیمپس', 'مقامی / شعبہ', 'اسرہ / کلاس'];
+const REM = [[15, '15 منٹ پہلے'], [30, 'آدھا گھنٹہ پہلے'], [60, 'ایک گھنٹہ پہلے'], [120, 'دو گھنٹے پہلے'], [180, 'تین گھنٹے پہلے'], [1440, 'ایک دن پہلے']];
 $('aMore').querySelector('summary').insertAdjacentHTML('afterend', `
   <div data-x="time"><div class="two"><label>وقت<select id="xP"><option value="">نہیں لکھنا</option><option value="h">مقررہ وقت</option>${Object.entries(C.SALAT).map(([k, v]) => `<option value="${k}">بعد نمازِ ${v}</option>`).join('')}</select></label>
     <label id="lxH">گھڑی کا وقت<input type="time" id="xH"></label></div>
     <div class="two" id="xTwo"><label>دورانیہ (منٹ)<input type="number" id="xM" min="5" max="1440" step="5" placeholder="60"></label><p class="note" id="xNear"></p></div>
+    <label id="lxRem">اس سے پہلے یاد دہانی<select id="xRem"><option value="">نہیں</option>${REM.map(x => `<option value="${x[0]}">${x[1]}</option>`).join('')}</select></label><p class="note" id="xRemN" hidden>یہ ان آلوں پر آئے گی جن پر یاد دہانی چل رہی ہو۔ <button type="button" class="link" id="xRemB">اس آلے پر چلائیں</button></p>
     <label>جگہ<input type="text" id="xPlace" maxlength="120" list="dlPlace" placeholder="مثلاً مرکزی ہال"></label></div>
   <label data-x="resp">ذمہ دار<input type="text" id="xResp" maxlength="80" list="dlWho"></label>
   <label data-x="level">پروگرام کی سطح<select id="xLvl">${LVL.map((v, i) => `<option value="${i || ''}">${v || 'نہیں لکھنی'}</option>`).join('')}</select></label>
@@ -71,23 +73,23 @@ $('aMore').querySelector('summary').insertAdjacentHTML('afterend', `
 document.body.insertAdjacentHTML('beforeend', '<datalist id="dlWho"></datalist><datalist id="dlPlace"></datalist><datalist id="dlT"></datalist>');
 $('aEcho').insertAdjacentHTML('afterend', '<div class="near" id="aNear" role="status"></div>');
 $('aSave').parentElement.insertAdjacentHTML('beforebegin', '<button class="btn ghost wide" id="xSheet" type="button" hidden>حالت اور تفصیل</button>');
-X.keys = ['tm', 'place', 'resp', 'lvl', 'pr', 'pub', 'link', 'was'];
+X.keys = ['tm', 'rem', 'place', 'resp', 'lvl', 'pr', 'pub', 'link', 'was'];
 let was = null;
 const val = i => $(i).value.trim();
 function timeUI() {
-  const p = $('xP').value; $('lxH').hidden = !p; $('xTwo').hidden = !p; $('lxLink').hidden = !$('xPub').checked; let t = '';
+  const p = $('xP').value; $('lxH').hidden = !p; $('xTwo').hidden = !p; $('lxRem').hidden = !p; $('xRemN').hidden = !p || !$('xRem').value; $('lxLink').hidden = !$('xPub').checked; let t = '';
   if (p && p !== 'h' && !$('xH').value && R.ymd($('aFrom').value)) { const c = C.clock({ tm: { p } }, $('aFrom').value, set()); if (c) t = `خالی چھوڑیں تو حساب سے تقریباً ${A.clockUr(c.s)}`; }
   $('xNear').textContent = t;
 }
 A.clockUr = n => { const h = Math.floor(n / 60) % 24, m = String(n % 60).padStart(2, '0'); return `${h % 12 || 12}:${m} ${h < 4 ? 'رات' : h < 12 ? 'صبح' : h < 16 ? 'دوپہر' : h < 19 ? 'شام' : 'رات'}`; };
-['xP', 'xH', 'xPub'].forEach(i => $(i).addEventListener('input', () => { timeUI(); X.note(); })); ['xPlace', 'xM', 'xResp'].forEach(i => $(i).addEventListener('change', () => X.note()));
+$('xRem').onchange = timeUI; $('xRemB').onclick = () => DO.bell(); ['xP', 'xH', 'xPub'].forEach(i => $(i).addEventListener('input', () => { timeUI(); X.note(); })); ['xPlace', 'xM', 'xResp'].forEach(i => $(i).addEventListener('change', () => X.note()));
 X.fill = a => {
-  a = a || {}; const t = a.tm || {}; $('xP').value = t.p || (t.h ? 'h' : ''); $('xH').value = t.h || ''; $('xM').value = t.m || ''; $('xPlace').value = a.place || ''; $('xResp').value = a.resp || ''; $('xLvl').value = a.lvl ? String(a.lvl) : ''; $('xPr').checked = !!a.pr; $('xPub').checked = !!a.pub; $('xLink').value = a.link || '';
+  a = a || {}; const t = a.tm || {}; $('xP').value = t.p || (t.h ? 'h' : ''); $('xH').value = t.h || ''; $('xM').value = t.m || ''; $('xRem').value = a.rem ? String(a.rem) : ''; $('xPlace').value = a.place || ''; $('xResp').value = a.resp || ''; $('xLvl').value = a.lvl ? String(a.lvl) : ''; $('xPr').checked = !!a.pr; $('xPub').checked = !!a.pub; $('xLink').value = a.link || '';
   was = a.was || null; $('xWas').hidden = !was; $('xWas').innerHTML = was ? `پہلے یہ تاریخ تھی: ${esc(when(was))} <button type="button" class="link" id="xWasX">یہ نوٹ ہٹائیں</button>` : ''; if (was) $('xWasX').onclick = () => { was = null; $('xWas').hidden = true; };
   timeUI();
 };
 X.read = d => {
-  const p = $('xP').value, h = $('xH').value, m = parseInt($('xM').value, 10); if (p && (p !== 'h' || h)) { d.tm = {}; if (p !== 'h') d.tm.p = p; if (h) d.tm.h = h; if (m >= 5) d.tm.m = Math.min(1440, m); }
+  const p = $('xP').value, h = $('xH').value, m = parseInt($('xM').value, 10); if (p && (p !== 'h' || h)) { d.tm = {}; if (p !== 'h') d.tm.p = p; if (h) d.tm.h = h; if (m >= 5) d.tm.m = Math.min(1440, m); if (+$('xRem').value) d.rem = +$('xRem').value; }
   if (val('xPlace')) d.place = val('xPlace'); if (val('xResp')) d.resp = val('xResp'); if ($('xLvl').value) d.lvl = +$('xLvl').value; if ($('xPr').checked) d.pr = true; if ($('xPub').checked) d.pub = true; if (/^https?:\/\//i.test(val('xLink')) && $('xPub').checked) d.link = val('xLink'); if (was) d.was = was;
 };
 X.now = () => { const d = {}; X.read(d); return Object.keys(d).length ? JSON.stringify(d) : ''; };
