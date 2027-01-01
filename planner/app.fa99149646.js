@@ -617,6 +617,7 @@ function onAccount(a) {
   S.acc = a; store.put('acc', a); const ro = a.role !== 'edit'; if (ro !== S.ro) { S.ro = ro; if (S.p) buttons(); }
   document.body.classList.toggle('ro', ro); document.body.classList.toggle('central', a.kind === 'central'); X.settings(); $('meName').textContent = a.name; $('meUser').textContent = a.username; $('bMe').title = `اکاؤنٹ: ${a.name}`; document.title = `سالانہ پلانر، ${a.name}`; $('meEdit').hidden = ro;
 }
+$('gLang').onclick = () => plannerLang(); $('bLang').onclick = async () => { if (!S.p || $('fAct').hidden || await leave()) plannerLang(); };
 $('bMe').onclick = () => { $('meMsg').textContent = ''; $('meNew').value = S.acc ? S.acc.name : ''; $('pUser').value = N.username || ''; $('fPass').reset(); all('#dlgMe details').forEach(d => { d.open = false; }); $('dlgMe').showModal(); };
 const me = async fn => { $('meMsg').textContent = ''; try { await fn(); } catch (e) { $('meMsg').textContent = errOf(e); } };
 $('meSave').onclick = () => me(async () => { const n = $('meNew').value.trim(); if ([...n].length < 2) { $('meMsg').textContent = ERR.name; return; } await N.rpc('planner_rename', { p_name: n }); onAccount(Object.assign({}, S.acc, { name: n })); toast('نام بدل گیا'); });

@@ -47,7 +47,7 @@
   function shiftAll(p, by) { return (p.hijriStarts || []).map(x => Object.assign({}, x, { from: R.ymd(x.from) ? str(num(x.from) + by) : x.from })); }
 
   // ---------- another year ----------
-  const HIJ = /رمضان|عید|محرم|عاشور|ربیع|میلاد|رجب|معراج|شعبان|شبِ|شب برا|لیلۃ|شوال|اعتکاف|ذوالحج|ذی الحج|ذیقعد|ذوالقعد|قربانی|عرفہ/;
+  const HIJ = /رمضان|عید|محرم|عاشور|ربیع|میلاد|رجب|معراج|شعبان|شبِ|شب برا|لیلۃ|شوال|اعتکاف|ذوالحج|ذی الحج|ذیقعد|ذوالقعد|قربانی|عرفہ|ramad[ah]?[ao]?n|\beid\b|muharram|ashura|rabi|milad|mawlid|rajab|mi.?raj|sha.?ban|laylat|lailat|shaww?al|i.?tikaf|hij+a|zul.?haj|qa.?da|qurbani|arafa/i;
   function isHijri(p, a) {
     if (a.repeat && a.repeat.kind) return false;
     const c = p.categories.find(x => x.id === a.cat);

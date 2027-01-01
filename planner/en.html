@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Online yearly planner for the campuses of Quran Academy">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0b6b3a">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
+<title>Yearly Planner</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://hslghqxudofayxedykwn.supabase.co wss://hslghqxudofayxedykwn.supabase.co; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="stylesheet" href="fonts.8188d5103c.css">
+<link rel="stylesheet" href="app.9126598cf5.css">
+<style id="plcss"></style>
+<script src="lang.d28db30be7.js"></script>
+</head>
+<body class="out">
+<section id="gate" hidden>
+  <div class="card">
+    <button class="link lang" id="gLang" type="button" lang="ur" dir="rtl">اردو</button>
+    <h1>Yearly Planner</h1>
+    <p class="note" id="gLead">An account for every campus, a planner for every account.</p>
+    <div class="seg" id="gTabs"><button type="button" data-g="gIn" aria-pressed="true">Sign in</button><button type="button" data-g="gUp" aria-pressed="false">New account</button></div>
+    <form id="gIn" autocomplete="on">
+      <label>Username<input class="lt" id="iUser" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required maxlength="30"></label>
+      <label>Password<input class="lt" id="iPass" name="password" type="password" autocomplete="current-password" required maxlength="72"></label>
+      <div class="msg" id="iErr" role="alert"></div>
+      <button class="btn wide" type="submit">Sign in</button>
+      <button class="link" type="button" id="gLost">Forgot the password?</button>
+    </form>
+    <form id="gUp" autocomplete="on" hidden>
+      <label>Campus name<input type="text" id="uCamp" required minlength="2" maxlength="80" placeholder="For example: Quran Academy Korangi" autocomplete="organization"></label>
+      <label>Username (small English letters or digits, at least 3)<input class="lt" id="uUser" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required minlength="3" maxlength="30" pattern="[A-Za-z0-9][A-Za-z0-9._\-]*[A-Za-z0-9]"></label>
+      <label>Password (at least 8 characters)<input class="lt" id="uPass" name="new-password" type="password" autocomplete="new-password" required minlength="8" maxlength="72"></label>
+      <label>Password again<input class="lt" id="uPass2" type="password" autocomplete="new-password" required minlength="8" maxlength="72"></label>
+      <label>Academy joining code<input class="lt" id="uCode" autocomplete="off" autocapitalize="characters" spellcheck="false" required maxlength="40" placeholder="XXXX-XXXX-XXXX"></label>
+      <p class="note">You get this code from Quran Academy, so that nobody from outside can make an account.</p>
+      <div class="msg" id="uErr" role="alert"></div>
+      <button class="btn wide" type="submit">Create account</button>
+    </form>
+    <form id="gRe" autocomplete="on" hidden>
+      <h2>Set a new password</h2>
+      <p class="note">You were given a “recovery code” when the account was made. Type it here.</p>
+      <label>Username<input class="lt" id="rUser" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required maxlength="30"></label>
+      <label>Recovery code<input class="lt" id="rCode" autocomplete="off" autocapitalize="characters" spellcheck="false" required maxlength="40" placeholder="XXXX-XXXX-XXXX-XXXX"></label>
+      <label>New password (at least 8 characters)<input class="lt" id="rPass" type="password" autocomplete="new-password" required minlength="8" maxlength="72"></label>
+      <div class="msg" id="rErr" role="alert"></div>
+      <button class="btn wide" type="submit">Set new password</button>
+      <button class="link" type="button" id="gBack">Back</button>
+      <p class="note">If the recovery code is lost too, contact the Quran Academy administrator.</p>
+    </form>
+  </div>
+</section>
+<header>
+  <h1>Yearly Planner</h1>
+  <select id="pick" aria-label="Choose a planner" title="Choose a planner"></select>
+  <button id="bNew" type="button">New planner</button>
+  <button id="bDay" type="button" title="Today and this week" disabled>Today</button>
+  <button id="bDup" type="button" hidden>Make a copy</button>
+  <span class="gap"></span>
+  <span id="status" aria-live="polite"></span>
+  <button id="bUndo" class="ic" type="button" disabled title="Undo (Ctrl+Z)" aria-label="Undo"><svg viewBox="0 0 24 24"><path d="M9 7H4V2M4 7c3-4 9-5 13-2s5 9 1 13-9 3-12 1"/></svg></button>
+  <button id="bRedo" class="ic" type="button" disabled title="Redo (Ctrl+Y)" aria-label="Redo"><svg viewBox="0 0 24 24"><path d="M15 7h5V2M20 7c-3-4-9-5-13-2s-5 9-1 13 9 3 12 1"/></svg></button>
+  <span class="gap"></span>
+  <button id="bPrint" type="button" title="Ctrl+P">Print</button>
+  <button id="bExp" class="main" type="button" title="Ctrl+E">Picture / PDF</button>
+  <button id="bHelp" type="button" hidden>Help</button>
+  <button id="bMore" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="menu">More</button>
+  <button id="bLang" class="lang" type="button" lang="ur" dir="rtl">اردو</button>
+  <button id="bMe" class="ic" type="button" title="Account" aria-label="Account"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-5 4-7 8-7s8 2 8 7"/></svg></button>
+</header>
+<nav id="menu" aria-label="More" hidden></nav>
+
+<div id="work">
+  <aside id="side">
+    <div class="tabs" role="tablist">
+      <button role="tab" aria-selected="true" data-t="tAct" type="button">Activities</button>
+      <button role="tab" aria-selected="false" data-t="tCat" type="button">Categories</button>
+      <button role="tab" aria-selected="false" data-t="tHij" type="button">Hijri</button>
+      <button role="tab" aria-selected="false" data-t="tSet" type="button">Settings</button>
+      <button role="tab" aria-selected="false" data-t="tData" type="button">Backup</button>
+    </div>
+
+    <section class="pane" id="tAct">
+      <button class="btn wide" id="aNew" type="button">New activity</button>
+      <form id="fAct" autocomplete="off" hidden>
+        <h2 id="aHead">New activity</h2>
+        <label>Title<input type="text" id="aTitle" required maxlength="120" placeholder="For example: Monthly test"></label>
+        <div class="two">
+          <label>From date<input type="date" id="aFrom" required min="1990-01-01" max="2101-12-31"></label>
+          <label>To date<input type="date" id="aTo" min="1990-01-01" max="2101-12-31"></label>
+        </div>
+        <p class="echo" id="aEcho"></p>
+        <div class="lab" id="lCat">Category / colour</div>
+        <div class="chips" id="aCat" role="radiogroup" aria-labelledby="lCat"></div>
+        <details id="aMore"><summary>More</summary>
+        <label id="lDept">Department<select id="aDept"></select></label>
+        <label>Repeat<select id="aRep"><option value="">Once</option><option value="weekly">Every week</option><option value="nth">Every month (a weekday)</option><option value="date">Every month (a date)</option></select></label>
+        <div class="two" id="repBox" hidden>
+          <label id="lN">Which one<select id="aN"><option value="1">First</option><option value="2">Second</option><option value="3">Third</option><option value="4">Fourth</option><option value="-1">Last</option></select></label>
+          <label id="lWd">Day<select id="aWd"></select></label>
+          <label id="lDay">Date<input type="number" id="aDay" min="1" max="31" value="1"></label>
+        </div>
+        <p class="note" id="repNote" hidden>“From” and “To” are the period in which it repeats. If “To” is empty, it runs to the end of the year.</p>
+        <div class="two">
+          <label>Row<select id="aLane"></select></label>
+          <label class="chk"><input type="checkbox" id="aAr">The title is in Arabic</label>
+        </div>
+        </details>
+        <div class="msg" id="aMsg" role="alert"></div>
+        <div class="acts">
+          <button class="btn" id="aSave" type="submit">Add</button>
+          <button class="btn ghost" id="aClear" type="button">Close</button>
+          <span class="gap"></span>
+          <button class="btn ghost" id="aCopy" type="button" hidden>Copy</button>
+          <button class="btn bad" id="aDel" type="button" hidden>Delete</button>
+        </div>
+      </form>
+      <div class="find">
+        <input type="search" id="aFind" placeholder="Search: title, category or department" aria-label="Search" title="Ctrl+F">
+        <div class="seg" id="aShow"><button type="button" data-s="all" aria-pressed="true">All</button><button type="button" data-s="next" aria-pressed="false">Upcoming</button><button type="button" data-s="rep" aria-pressed="false">Repeating</button><button type="button" data-s="bad" aria-pressed="false">On a day off</button></div>
+      </div>
+      <div id="aList"></div>
+    </section>
+
+    <section class="pane" id="tCat" hidden>
+      <h2>Categories and colours</h2>
+      <p class="note">Click a colour box to change the colour. The planner shows the categories in this same order at the bottom.</p>
+      <div id="cList"></div>
+      <div class="msg" id="cMsg" role="alert"></div>
+      <button class="btn" id="cAdd" type="button">New category</button>
+      <details class="note"><summary>What the styles mean</summary>“Bar” is a filled colour. “Outline” is a white box with a coloured edge. “Dates only” colours the date cells, as for Ramadan. “Colour dates too” colours the dates as well as the bar, as for holidays. Days marked “Counts as off” are left out of the teaching days.</details>
+      <h2>Terms</h2>
+      <p class="note">Each term shows as a coloured line above its dates, and its name comes in the list at the bottom.</p>
+      <div id="tList"></div>
+      <button class="btn" id="tAdd" type="button">New term</button>
+    </section>
+
+    <section class="pane" id="tHij" hidden>
+      <h2>Hijri dates</h2>
+      <label class="chk"><input type="checkbox" data-k="showHijri">Show the Hijri date of every day</label>
+      <p class="note">These dates are expected ones. After the moon is announced, move the start of the month one day back or forward with − or +. The other days correct themselves.</p>
+      <div id="hList"></div>
+      <div class="msg" id="hMsg" role="alert"></div>
+      <label>Difference for the whole year (days)<input type="number" id="sHoff" data-k="hijriOffset" min="-3" max="3"></label>
+      <p class="note" id="hNote"></p>
+      <button class="btn ghost" id="hReset" type="button">Set all months back to the calculation</button>
+    </section>
+
+    <section class="pane" id="tSet" hidden>
+      <h2>Basics</h2>
+      <label>Planner name (for the list)<input type="text" data-k="name"></label>
+      <div class="two">
+        <label>Year<input type="number" data-k="year" min="1990" max="2100"></label>
+        <label>First month<select id="sStart" data-k="startMonth"></select></label>
+        <label>First day of the week<select id="sWeek" data-k="weekStart"></select></label>
+        <label>Page size<select data-k="pageSize"><option value="A4">A4 landscape</option><option value="A3">A3 landscape</option><option value="Letter">Letter landscape</option><option value="Legal">Legal landscape</option></select></label>
+        <label>Day names<select data-k="dayLang"><option value="en">English (Mon)</option><option value="ur">Urdu (پیر)</option></select></label>
+        <label>Month names<select data-k="monthLang"><option value="en">English (JAN)</option><option value="ur">Urdu (جنوری)</option></select></label>
+      </div>
+      <div class="lab">Weekly day off</div>
+      <div class="days" id="sDays"></div>
+      <h2>Text at the top</h2>
+      <label>Main title (the year replaces {year})<input type="text" data-k="title"></label>
+      <label>On the right<input type="text" data-k="headerRight"></label>
+      <label>On the left<input type="text" data-k="headerLeft"></label>
+      <label>Verse or motto (under the title)<input type="text" data-k="motto"></label>
+      <label class="chk"><input type="checkbox" data-k="mottoArabic">This is Arabic text (Mushaf font)</label>
+      <div class="logo"><img id="sLogoImg" alt="" hidden><label class="btn ghost">Choose a logo<input type="file" id="sLogo" accept="image/png,image/jpeg,image/webp"></label><button class="btn ghost" id="sLogoX" type="button" hidden>Remove the logo</button></div>
+      <h2>Colours</h2>
+      <div class="swatches" id="sThemes"></div>
+      <div class="cols">
+        <label>Top band<input type="color" data-k="bandColor"></label>
+        <label>Title<input type="color" data-k="titleColor"></label>
+        <label>Black band<input type="color" data-k="barColor"></label>
+        <label>Day-off column<input type="color" data-k="offDayColor"></label>
+      </div>
+      <h2>What the planner shows</h2>
+      <label class="chk"><input type="checkbox" data-k="compactSingles">One-day activities in the “Key dates” column</label>
+      <label class="chk"><input type="checkbox" data-k="showWorkDays">Count of teaching days</label>
+      <label>Fewest rows in a month<input type="number" data-k="minLanes" min="1" max="8"></label>
+      <h2>Departments</h2>
+      <p class="note">Keep several institutions or departments in one planner, then pick one at the top to see or print only its planner.</p>
+      <div id="dList"></div>
+      <div class="add"><input type="text" id="dNew" placeholder="Name of the new department" aria-label="Name of the new department"><button class="btn" id="dAdd" type="button">Add</button></div>
+      <h2>Programme colours</h2>
+      <div class="seg" id="theme"><button type="button" data-s="auto">Automatic</button><button type="button" data-s="light">Light</button><button type="button" data-s="dark">Dark</button></div>
+      <h2>Deleting the planner</h2>
+      <button class="btn bad" id="bDelP" type="button">Delete this planner</button>
+    </section>
+
+    <section class="pane" id="tData" hidden>
+      <h2>Backup</h2>
+      <p class="note">Everything saves by itself in your online account, and a backup is made on every day that something changes. To be safe, keep a file of your own once a month.</p>
+      <button class="btn wide" id="kSave" type="button">Save a backup file</button>
+      <button class="btn ghost wide" id="kOpen" type="button">Restore from a file</button>
+      <details id="kBox"><summary>Automatic backups</summary><div id="kList"></div></details>
+      <h2>Bringing a planner from elsewhere</h2>
+      <p class="note">To bring all the planners of the offline program together, press “Save a backup file” there and open that file here with “Restore from a file”. To bring one planner, press “Copy data” there and paste it here.</p>
+      <textarea id="iText" spellcheck="false" aria-label="Planner data" placeholder="Paste here (Ctrl+V)"></textarea>
+      <div class="acts"><button class="btn" id="iNew" type="button">Bring in as a new planner</button><button class="btn ghost" id="iHere" type="button">Put over the open planner</button></div>
+      <div class="msg" id="iMsg" role="alert"></div>
+      <h2>Data of this planner</h2>
+      <p class="note">Paste this data in “Backup” in the offline program and the planner comes there too.</p>
+      <button class="btn ghost" id="dCopy" type="button">Copy data</button>
+    </section>
+  </aside>
+
+  <main>
+    <div class="bar">
+      <button class="btn ghost" id="bSide" type="button" title="Hide or show the panel">Hide the panel</button>
+      <label class="in" id="lvDept">Department<select id="vDept"></select></label>
+      <label class="in">Show<select id="vMonth"></select></label>
+      <button class="warn" id="clashMsg" type="button" hidden></button>
+      <span class="gap"></span>
+      <div class="zoom"><button type="button" id="zIn" title="Zoom in (Ctrl +)" aria-label="Zoom in">+</button><output id="zNow">100%</output><button type="button" id="zOut" title="Zoom out (Ctrl -)" aria-label="Zoom out">−</button><button type="button" id="zWide">Full width</button><button type="button" id="zPage">Whole page</button></div>
+    </div>
+    <div id="stage"><div id="fit"><div id="poster"></div></div>
+      <div id="empty" hidden><p>No planner yet.</p><button class="btn" id="eNew" type="button">Make a new planner</button> <button class="btn ghost" id="eOpen" type="button">Bring a file from the offline program</button></div></div>
+  </main>
+</div>
+<div id="tip" hidden></div>
+<div id="toast" role="status" hidden><span></span><button type="button" hidden></button></div>
+
+<dialog id="dlgNew"><form method="dialog" id="fNew">
+  <h2>New planner</h2>
+  <label>Name<input type="text" id="nName" required maxlength="80" placeholder="For example: Hifz department 2027"></label>
+  <label>Year<input type="number" id="nYear" min="1990" max="2100" required></label>
+  <div class="lab">Starter categories</div>
+  <div class="cards" id="nPreset"></div>
+  <div class="acts"><button class="btn" type="submit">Create</button><button class="btn ghost" type="button" data-close>Cancel</button></div>
+</form></dialog>
+
+<dialog id="dlgDup"><form method="dialog" id="fDup">
+  <h2>Make a copy</h2>
+  <label>Name of the new planner<input type="text" id="uName" required maxlength="80"></label>
+  <label>Year<input type="number" id="uYear" min="1990" max="2100" required></label>
+  <p class="note" id="uNote"></p>
+  <label class="chk" id="uHijL"><input type="checkbox" id="uHij" checked>Move Ramadan, the two Eids and other Hijri dates by the Hijri calendar</label>
+  <label class="chk"><input type="checkbox" id="uActs" checked>Take the activities along too</label>
+  <div class="acts"><button class="btn" type="submit">Create</button><button class="btn ghost" type="button" data-close>Cancel</button></div>
+</form></dialog>
+
+<dialog id="dlgExp">
+  <h2>Picture or PDF</h2>
+  <div class="two"><label>What to make<select id="eWhat"></select></label><label id="leDept">Department<select id="eDept"></select></label></div>
+  <div class="cards" id="eFmt"></div>
+  <div class="msg ok" id="eMsg" role="status"></div>
+  <div class="acts"><button class="btn" id="eGo" type="button">Save</button><button class="btn ghost" id="eCopy" type="button">Copy the picture</button><span class="gap"></span><button class="btn ghost" type="button" data-close>Close</button></div>
+</dialog>
+
+<dialog id="dlgImp">
+  <h2>Which planners do you want to bring?</h2>
+  <div id="mList"></div>
+  <p class="note" id="mNote"></p>
+  <div class="acts"><button class="btn" id="mGo" type="button">Bring in</button><button class="btn ghost" type="button" data-close>Cancel</button></div>
+</dialog>
+
+<dialog id="dlgAsk"><p id="askText"></p><div class="acts"><button class="btn bad" id="askYes" type="button">Yes</button><button class="btn ghost" id="askNo" type="button">No</button></div></dialog>
+
+<dialog id="dlgBoth"><h2>Two people changed the same thing</h2><p class="note">Your colleague's change is in place now.</p><div id="bList"></div>
+  <div class="acts"><button class="btn" id="bTheirs" type="button">Keep theirs</button><button class="btn ghost" id="bMine" type="button">Use mine</button></div></dialog>
+
+<dialog id="dlgCode"><h2>Keep the recovery code safe</h2>
+  <p class="note">If the password is forgotten, only this code will help. It is not shown again, so write it down or keep the file.</p>
+  <output class="code" id="codeOut"></output>
+  <div class="acts"><button class="btn ghost" id="codeCopy" type="button">Copy</button><button class="btn ghost" id="codeFile" type="button">Save the file</button><span class="gap"></span><button class="btn" id="codeOk" type="button">I have kept it</button></div></dialog>
+
+<dialog id="dlgMe"><h2 id="meName"></h2><p class="note">Username: <span class="la" id="meUser"></span></p>
+  <div id="meEdit">
+    <label>Your name (on this device only, shown in the record of changes)<input type="text" id="meWho" maxlength="60" placeholder="Write your name"></label>
+    <details><summary>Change the campus name</summary><div class="add"><input type="text" id="meNew" maxlength="80" aria-label="Campus name"><button class="btn" id="meSave" type="button">Save</button></div></details>
+    <details><summary>Change the password</summary><form id="fPass" autocomplete="on"><input class="lt" name="username" id="pUser" autocomplete="username" hidden>
+      <label>Current password<input class="lt" id="pOld" type="password" autocomplete="current-password" required maxlength="72"></label>
+      <label>New password (at least 8 characters)<input class="lt" id="pNew" type="password" autocomplete="new-password" required minlength="8" maxlength="72"></label>
+      <p class="note">As soon as the password changes, everyone else is signed out of this account and signs in again with the new one.</p><button class="btn" type="submit">Change the password</button></form></details>
+    <details id="meView"><summary>Password for viewing only</summary><p class="note" id="vNote"></p><form id="fView" autocomplete="off"><label>Viewing password (at least 8 characters)<input class="lt" id="vPass" type="password" autocomplete="new-password" required minlength="8" maxlength="72"></label><div class="acts"><button class="btn" type="submit" id="vSet">Set</button><button class="btn bad" type="button" id="vOff" hidden>Close</button></div></form></details>
+    <details><summary>New recovery code</summary><p class="note">If the old recovery code is lost, get a new one. The old one then stops working.</p><button class="btn" id="meCode" type="button">Make a new code</button></details>
+  </div>
+  <div class="msg" id="meMsg" role="alert"></div>
+  <div class="acts"><button class="btn bad" id="meOut" type="button">Sign out of this device</button><span class="gap"></span><button class="btn ghost" type="button" data-close>Close</button></div></dialog>
+
+<dialog id="dlgHelp">
+  <h2>How the planner works</h2>
+  <ol>
+    <li><b>Add an activity:</b> press on a date on the planner and drag to another date, then write a title and pick a colour. Clicking single dates works too.</li>
+    <li><b>Change or remove:</b> click a bar or a line in “Key dates”. If something goes wrong, press Ctrl+Z.</li>
+    <li><b>One department or one month:</b> pick “Department” and “Show” above the planner.</li>
+    <li><b>Send or print:</b> make a WhatsApp picture or a PDF with “Picture / PDF”, or press “Print”.</li>
+    <li><b>Working together:</b> several people can work with the same username. A colleague's change appears by itself within moments.</li>
+    <li><b>If the moon differs:</b> in “Hijri”, move the start of that month one day back or forward.</li>
+  </ol>
+  <div class="keys"><span><kbd>Alt+N</kbd> New activity</span><span><kbd>Ctrl+F</kbd> Search</span><span><kbd>Ctrl+Z</kbd> Undo</span><span><kbd>Ctrl+Y</kbd> Redo</span><span><kbd>Ctrl+P</kbd> Print</span><span><kbd>Ctrl+E</kbd> Picture / PDF</span><span><kbd>Ctrl+S</kbd> Backup file</span><span><kbd>F11</kbd> Full screen</span></div>
+  <p class="note" id="hVer"></p>
+  <div class="acts"><button class="btn" type="button" data-close>OK</button></div>
+</dialog>
+
+<script src="render.en.fa8fb53a10.js"></script>
+<script src="presets.en.00c139f531.js"></script>
+<script src="sheet.04d969a217.js"></script>
+<script src="logic.0333707666.js"></script>
+<script src="calc.en.d893049fb2.js"></script>
+<script src="cloud.5ea3e0090a.js"></script>
+<script src="merge.dad3b35a80.js"></script>
+<script src="sync.57325a3a34.js"></script>
+<script src="net.f76dabd95e.js"></script>
+<script src="fonts.12ee1f16ca.js"></script>
+<script src="disk.065ef5201a.js"></script>
+<script src="xlsx.en.2e9db7cb88.js"></script>
+<script src="qr.beb23b81a8.js"></script>
+<script src="x-core.en.ea9edbc8af.js"></script>
+<script src="x-tools.en.c9e1ad866a.js"></script>
+<script src="x-more.en.cb42138f5d.js"></script>
+<script src="app.en.19b37a95c1.js"></script>
+</body>
+</html>

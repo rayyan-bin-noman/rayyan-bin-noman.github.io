@@ -5,11 +5,12 @@
 (function (root) {
   'use strict';
   const DAY_EN = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
-  const DAY_UR = ['اتوار', 'پیر', 'منگل', 'بدھ', 'جمعرات', 'جمعہ', 'ہفتہ'];
+  const DAY_UR = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  const DAY_OWN = ['اتوار', 'پیر', 'منگل', 'بدھ', 'جمعرات', 'جمعہ', 'ہفتہ']; const MON_OWN = ['جنوری', 'فروری', 'مارچ', 'اپریل', 'مئی', 'جون', 'جولائی', 'اگست', 'ستمبر', 'اکتوبر', 'نومبر', 'دسمبر'];
   const MON_EN = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
-  const MON_UR = ['جنوری', 'فروری', 'مارچ', 'اپریل', 'مئی', 'جون', 'جولائی', 'اگست', 'ستمبر', 'اکتوبر', 'نومبر', 'دسمبر'];
-  const HIJ_SHORT = ['محرم', 'صفر', 'ربیع ۱', 'ربیع ۲', 'جمادی ۱', 'جمادی ۲', 'رجب', 'شعبان', 'رمضان', 'شوال', 'ذیقعدہ', 'ذوالحجہ'];
-  const HIJ_UR = ['محرم', 'صفر', 'ربیع الاول', 'ربیع الثانی', 'جمادی الاولیٰ', 'جمادی الثانیہ', 'رجب', 'شعبان', 'رمضان', 'شوال', 'ذوالقعدہ', 'ذوالحجہ'];
+  const MON_UR = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  const HIJ_SHORT = ['Muh', 'Saf', 'Rab1', 'Rab2', 'Jum1', 'Jum2', 'Raj', 'Sha', 'Ram', 'Shw', 'Qad', 'Hij'];
+  const HIJ_UR = ['Muharram', 'Safar', 'Rabi al-Awwal', 'Rabi al-Thani', 'Jumada al-Ula', 'Jumada al-Thaniya', 'Rajab', 'Sha\'ban', 'Ramadan', 'Shawwal', 'Dhu al-Qa\'da', 'Dhu al-Hijja'];
   const PAGES = { A4: [1123, 794], Letter: [1056, 816], Legal: [1344, 816], A3: [1587, 1123] };
   const COLS = 37;
 
@@ -198,8 +199,8 @@
     const band = hex(p.bandColor, '#0b6b3a'), title = hex(p.titleColor, '#0b6b3a');
     const offBg = hex(p.offDayColor, '#e6b8b7');
     const offDays = new Set((p.offDays || []).map(Number));
-    const dayNames = p.dayLang === 'ur' ? DAY_UR : DAY_EN;
-    const monNames = p.monthLang === 'ur' ? MON_UR : MON_EN;
+    const dayNames = p.dayLang === 'ur' ? DAY_OWN : DAY_EN;
+    const monNames = p.monthLang === 'ur' ? MON_OWN : MON_EN;
     const cats = (p.categories || []).filter(c => c.legend !== false);
     const terms = (p.terms || []).filter(t => ymd(t.from) && ymd(t.to));
     const showNotes = on(p.compactSingles), showWork = on(p.showWorkDays), showHij = on(p.showHijri);
@@ -248,8 +249,8 @@
     const notesX = gridX + COLS * colW;
 
     const daysRow = (yy) => {
-      box('pl-lab pl-days', M, yy, labW, dayH, `font-size:${px(10 * s)};background:#000;color:#fff`, p.dayLang === 'ur' ? 'ایام' : 'Days');
-      box('pl-ur pl-nhead', notesX, yy, notesW, dayH, `font-size:${px(9.5 * s)}`, showNotes ? 'اہم تاریخیں' : '');
+      box('pl-lab pl-days', M, yy, labW, dayH, `font-size:${px(10 * s)};background:#000;color:#fff`, p.dayLang === 'ur' ? 'Days' : 'Days');
+      box('pl-ur pl-nhead', notesX, yy, notesW, dayH, `font-size:${px(9.5 * s)}`, showNotes ? 'Key dates' : '');
       for (let c = 0; c < COLS; c++) {
         const wd = ((+p.weekStart || 0) + c) % 7;
         box('pl-dh' + (p.dayLang === 'ur' ? ' pl-ur' : ''), cx(c), yy, colW, dayH,
@@ -266,12 +267,12 @@
       const h = (dateW + mo.lanes) * u, dh = dateW * u, numH = showHij ? dh * 0.7 : dh;
       const tileBg = (only ? only[mi] : mi) % 2 ? tint(band, 0.2) : band;
       const nm = esc(monNames[mo.m]) + (mo.y !== +p.year ? `<small>${mo.y}</small>` : '');
-      const wk = (showWork ? `<em class="pl-ur">${mo.work} تدریسی دن</em>` : '') +
-        (showHij && mo.hyears && mo.hyears.size ? `<em class="pl-hy">${[...mo.hyears].join('–')}ھ</em>` : '');
+      const wk = (showWork ? `<em class="pl-ur">${mo.work} days</em>` : '') +
+        (showHij && mo.hyears && mo.hyears.size ? `<em class="pl-hy">${[...mo.hyears].join('–')} AH</em>` : '');
       box('pl-lab pl-mon' + (p.monthLang === 'ur' ? ' pl-ur' : ''), M, y, labW, h,
         `font-size:${px((p.monthLang === 'ur' ? 11.5 : 12) * s)};background:${tileBg};color:#fff`, `<span>${nm}</span>${wk}`);
       if (showNotes) {
-        const rows = mo.weekly.map(w => ({ id: w.a.id, txt: 'ہر ' + (DAY_UR[w.wd] || '') + ': ' + w.a.title, html: `<i style="background:${hex(w.c.bg, '#999999')}"></i>ہر ${esc(DAY_UR[w.wd] || '')}: ${esc(w.a.title)}`, bad: (clash[w.a.id] || []).some(x => x.startsWith(iso(mo.y, mo.m, 1).slice(0, 8))) }))
+        const rows = mo.weekly.map(w => ({ id: w.a.id, txt: 'Every ' + (DAY_UR[w.wd] || '') + ': ' + w.a.title, html: `<i style="background:${hex(w.c.bg, '#999999')}"></i>Every ${esc(DAY_UR[w.wd] || '')}: ${esc(w.a.title)}`, bad: (clash[w.a.id] || []).some(x => x.startsWith(iso(mo.y, mo.m, 1).slice(0, 8))) }))
           .concat(mo.singles.map(it => ({ id: it.a.id, txt: it.d + ' ' + it.a.title, html: `<i style="background:${hex(it.c.bg, '#999999')}"></i><b>${it.d}</b> ${esc(it.a.title)}`, bad: (clash[it.a.id] || []).includes(iso(mo.y, mo.m, it.d)) })));
         box('pl-notes', notesX, y, notesW, h, '');
         const k = rows.length;
@@ -324,7 +325,7 @@
       const lw = (W - 2 * M) / perRow;
       const tiles = cats.map(c => ({ bg: hex(c.bg, '#9e9e9e'), fg: hex(c.fg, '#000000'), t: esc(c.name), k: counts[c.id] || 0 }))
         .concat(terms.map(t => ({ bg: '#ffffff', fg: '#000000', t: esc(t.name), term: hex(t.color, '#7f7f7f') })));
-      if (showWork && !only) tiles.push({ bg: '#ffffff', fg: '#000000', t: 'سال کے تدریسی دن', k: yearWork, total: true });
+      if (showWork && !only) tiles.push({ bg: '#ffffff', fg: '#000000', t: 'Teaching days of the year', k: yearWork, total: true });
       tiles.forEach((c, i) => {
         const r = Math.floor(i / perRow), k = i % perRow;
         const x = W - M - (k + 1) * lw;
@@ -333,7 +334,7 @@
           `background:${c.bg};color:${c.fg};font-size:${px(10 * s)}${extra}`, `<span>${c.t}</span>${c.k || c.total ? `<b class="lat">${c.k}</b>` : ''}`);
       });
     }
-    return { html: `<div class="pl" dir="ltr" style="width:${W}px;height:${H}px">${L.join('')}</div>`, w: W, h: H };
+    return { html: `<div class="pl" dir="ltr" style="width:${W}px;height:${H}px">${L.map(latin).join('')}</div>`, w: W, h: H };
   }
 
   const CSS = `.pl{position:relative;background:#fff;color:#000;overflow:hidden;font-family:"Century Gothic","Poppins",Arial,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -380,8 +381,13 @@
 .pl-leg{display:flex;align-items:center;justify-content:center;gap:4px;text-align:center;border:0.6px solid #000;font-weight:700;line-height:1.7;padding:0 3px;overflow:hidden;border-radius:4px}
 .pl-leg b{font-size:85%;background:rgba(255,255,255,.85);color:#000;border-radius:8px;padding:0 5px;line-height:1.4}
 .pl-total{border:1.4px solid #000}
-.pl-band,.pl-black{border:0}`;
+.pl-band,.pl-black{border:0}
+.pl .pl-en{font-family:"Century Gothic","Poppins",Arial,sans-serif!important;direction:ltr;word-spacing:0;font-weight:600}
+.pl-title.pl-en{transform:scale(.84);font-weight:700}.pl-motto.pl-en,.pl-side.pl-en{font-size:12px}.pl-leg.pl-en{line-height:1.2}.pl-leg.pl-en span{font-size:82%}
+.pl-nl .pl-en{text-align:left}.pl-nl .pl-en i{margin-left:0;margin-right:3px}.pl-lab em.pl-en{line-height:1.2}`;
 
+  const LAT = s => { const t = s.replace(/<[^>]*>/g, ''); return /[A-Za-z]/.test(t) && !/[\u0600-\u06FF]/.test(t); };
+  const latin = s => /pl-nl /.test(s) ? s.replace(/<div data-id=/g, '\n$&').split('\n').map((x, i) => i && LAT(x) ? x.replace('<div ', '<div class="pl-en" ') : x).join('') : /pl-ur/.test(s) ? (LAT(s) ? s.replace(/pl-ur/g, 'pl-en') : s.replace(/<em class="pl-ur">([^<]*)</g, (m, t) => LAT(t) ? '<em class="pl-en">' + t + '<' : m)) : s;
   const api = { HIJ_SHORT, render, layout, clashes, spans, monthList, yearLabel, hijri, hijriOf: (p, y, m, d) => fromStarts(p, y, m, d) || hijri(y, m, d, p.hijriOffset), CSS, PAGES, esc, hex, ymd, iso, DAY_UR, DAY_EN, MON_UR, MON_EN, HIJ_UR };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   root.PlannerRender = api;

@@ -4,3 +4,6 @@
 @font-face{font-family:"Poppins";font-weight:700;src:url("fonts/poppins-latin-700-normal.woff2") format("woff2")}
 @font-face{font-family:"Amiri";font-weight:400;src:url("fonts/amiri-arabic-400-normal.woff2") format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+FB50-FDFF,U+FE70-FEFF}
 @font-face{font-family:"Noto Nastaliq Urdu";font-weight:400;src:url("fonts/noto-nastaliq-urdu-arabic-400-normal.woff2") format("woff2");unicode-range:U+0600-06FF}
+/* English letters beside Nastaleeq: the same type size, drawn a little smaller. */
+@font-face{font-family:"PopS";font-weight:400;size-adjust:84%;src:url("fonts/poppins-latin-400-normal.woff2") format("woff2");unicode-range:U+0000-02FF,U+2000-22FF}
+@font-face{font-family:"PopS";font-weight:600 700;size-adjust:84%;src:url("fonts/poppins-latin-600-normal.woff2") format("woff2");unicode-range:U+0000-02FF,U+2000-22FF}

@@ -1,6 +1,7 @@
 /* The public page: it asks for the list behind its address and shows it. It has no way to anything else. */
 (async function () {
   'use strict';
+  document.getElementById('l').onclick = () => plannerLang();
   const C = PlannerCalc, $ = i => document.getElementById(i), esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])), DAY = ['اتوار', 'پیر', 'منگل', 'بدھ', 'جمعرات', 'جمعہ', 'ہفتہ'], MON = ['جنوری', 'فروری', 'مارچ', 'اپریل', 'مئی', 'جون', 'جولائی', 'اگست', 'ستمبر', 'اکتوبر', 'نومبر', 'دسمبر'];
   const join = s => s.replace(/\u06CC\u0654/g, '\u0626').replace(/\u06C1\u0654/g, '\u06C2'), say = d => `${+d.slice(8)} ${MON[d.slice(5, 7) - 1]}`, ur = n => { const h = Math.floor(n / 60) % 24; return `${h % 12 || 12}:${String(n % 60).padStart(2, '0')} ${h < 4 ? 'رات' : h < 12 ? 'صبح' : h < 16 ? 'دوپہر' : h < 19 ? 'شام' : 'رات'}`; };
   const fail = t => { $('m').innerHTML = `<p>${t}</p>`; }, k = location.hash.slice(1); if (!/^[0-9a-f]{18,64}$/.test(k)) return fail('یہ پتا درست نہیں۔');
