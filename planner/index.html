@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="قرآن اکیڈمی کے کیمپسز کے لیے آن لائن سالانہ پلانر">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0b6b3a">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
+<title>سالانہ پلانر</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://hslghqxudofayxedykwn.supabase.co wss://hslghqxudofayxedykwn.supabase.co; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="stylesheet" href="fonts.8c1045f63a.css">
+<link rel="stylesheet" href="app.235b3537f7.css">
+<style id="plcss"></style>
+</head>
+<body class="out">
+<section id="gate" hidden>
+  <div class="card">
+    <h1>سالانہ پلانر</h1>
+    <p class="note" id="gLead">ہر کیمپس کا اپنا اکاؤنٹ، ہر اکاؤنٹ کا اپنا پلانر۔</p>
+    <div class="seg" id="gTabs"><button type="button" data-g="gIn" aria-pressed="true">داخل ہوں</button><button type="button" data-g="gUp" aria-pressed="false">نیا اکاؤنٹ</button></div>
+    <form id="gIn" autocomplete="on">
+      <label>یوزر نیم<input class="lt" id="iUser" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required maxlength="30"></label>
+      <label>پاسورڈ<input class="lt" id="iPass" name="password" type="password" autocomplete="current-password" required maxlength="72"></label>
+      <div class="msg" id="iErr" role="alert"></div>
+      <button class="btn wide" type="submit">داخل ہوں</button>
+      <button class="link" type="button" id="gLost">پاسورڈ بھول گئے؟</button>
+    </form>
+    <form id="gUp" autocomplete="on" hidden>
+      <label>کیمپس کا نام<input type="text" id="uCamp" required minlength="2" maxlength="80" placeholder="مثلاً قرآن اکیڈمی کورنگی" autocomplete="organization"></label>
+      <label>یوزر نیم (انگریزی چھوٹے حروف یا ہندسے، کم از کم 3)<input class="lt" id="uUser" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required minlength="3" maxlength="30" pattern="[A-Za-z0-9][A-Za-z0-9._\-]*[A-Za-z0-9]"></label>
+      <label>پاسورڈ (کم از کم 8 حروف)<input class="lt" id="uPass" name="new-password" type="password" autocomplete="new-password" required minlength="8" maxlength="72"></label>
+      <label>پاسورڈ دوبارہ<input class="lt" id="uPass2" type="password" autocomplete="new-password" required minlength="8" maxlength="72"></label>
+      <label>اکیڈمی کا شمولیت کوڈ<input class="lt" id="uCode" autocomplete="off" autocapitalize="characters" spellcheck="false" required maxlength="40" placeholder="XXXX-XXXX-XXXX"></label>
+      <p class="note">یہ کوڈ قرآن اکیڈمی سے ملتا ہے، تاکہ باہر کا کوئی شخص اکاؤنٹ نہ بنا سکے۔</p>
+      <div class="msg" id="uErr" role="alert"></div>
+      <button class="btn wide" type="submit">اکاؤنٹ بنائیں</button>
+    </form>
+    <form id="gRe" autocomplete="on" hidden>
+      <h2>نیا پاسورڈ رکھیں</h2>
+      <p class="note">اکاؤنٹ بناتے وقت ایک «بحالی کوڈ» دیا گیا تھا۔ وہی یہاں لکھیں۔</p>
+      <label>یوزر نیم<input class="lt" id="rUser" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required maxlength="30"></label>
+      <label>بحالی کوڈ<input class="lt" id="rCode" autocomplete="off" autocapitalize="characters" spellcheck="false" required maxlength="40" placeholder="XXXX-XXXX-XXXX-XXXX"></label>
+      <label>نیا پاسورڈ (کم از کم 8 حروف)<input class="lt" id="rPass" type="password" autocomplete="new-password" required minlength="8" maxlength="72"></label>
+      <div class="msg" id="rErr" role="alert"></div>
+      <button class="btn wide" type="submit">نیا پاسورڈ لگائیں</button>
+      <button class="link" type="button" id="gBack">واپس</button>
+      <p class="note">بحالی کوڈ بھی گم ہو گیا ہو تو قرآن اکیڈمی کے منتظم سے رابطہ کریں۔</p>
+    </form>
+  </div>
+</section>
+<header>
+  <h1>سالانہ پلانر</h1>
+  <select id="pick" aria-label="پلانر منتخب کریں" title="پلانر منتخب کریں"></select>
+  <button id="bNew" type="button">نیا پلانر</button>
+  <button id="bDay" type="button" title="آج اور یہ ہفتہ" disabled>آج</button>
+  <button id="bDup" type="button" hidden>نقل بنائیں</button>
+  <span class="gap"></span>
+  <span id="status" aria-live="polite"></span>
+  <button id="bUndo" class="ic" type="button" disabled title="واپس کریں (Ctrl+Z)" aria-label="واپس کریں"><svg viewBox="0 0 24 24"><path d="M9 7H4V2M4 7c3-4 9-5 13-2s5 9 1 13-9 3-12 1"/></svg></button>
+  <button id="bRedo" class="ic" type="button" disabled title="دوبارہ کریں (Ctrl+Y)" aria-label="دوبارہ کریں"><svg viewBox="0 0 24 24"><path d="M15 7h5V2M20 7c-3-4-9-5-13-2s-5 9-1 13 9 3 12 1"/></svg></button>
+  <span class="gap"></span>
+  <button id="bPrint" type="button" title="Ctrl+P">پرنٹ</button>
+  <button id="bExp" class="main" type="button" title="Ctrl+E">تصویر / PDF</button>
+  <button id="bHelp" type="button" hidden>مدد</button>
+  <button id="bMore" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="menu">مزید</button>
+  <button id="bMe" class="ic" type="button" title="اکاؤنٹ" aria-label="اکاؤنٹ"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-5 4-7 8-7s8 2 8 7"/></svg></button>
+</header>
+<nav id="menu" aria-label="مزید" hidden></nav>
+
+<div id="work">
+  <aside id="side">
+    <div class="tabs" role="tablist">
+      <button role="tab" aria-selected="true" data-t="tAct" type="button">سرگرمیاں</button>
+      <button role="tab" aria-selected="false" data-t="tCat" type="button">زمرے</button>
+      <button role="tab" aria-selected="false" data-t="tHij" type="button">ہجری</button>
+      <button role="tab" aria-selected="false" data-t="tSet" type="button">ترتیبات</button>
+      <button role="tab" aria-selected="false" data-t="tData" type="button">بیک اپ</button>
+    </div>
+
+    <section class="pane" id="tAct">
+      <button class="btn wide" id="aNew" type="button">نئی سرگرمی</button>
+      <form id="fAct" autocomplete="off" hidden>
+        <h2 id="aHead">نئی سرگرمی</h2>
+        <label>عنوان<input type="text" id="aTitle" required maxlength="120" placeholder="مثلاً ماہانہ ٹیسٹ"></label>
+        <div class="two">
+          <label>از تاریخ<input type="date" id="aFrom" required min="1990-01-01" max="2101-12-31"></label>
+          <label>تا تاریخ<input type="date" id="aTo" min="1990-01-01" max="2101-12-31"></label>
+        </div>
+        <p class="echo" id="aEcho"></p>
+        <div class="lab" id="lCat">زمرہ / رنگ</div>
+        <div class="chips" id="aCat" role="radiogroup" aria-labelledby="lCat"></div>
+        <details id="aMore"><summary>مزید</summary>
+        <label id="lDept">شعبہ<select id="aDept"></select></label>
+        <label>دہرائیں<select id="aRep"><option value="">ایک بار</option><option value="weekly">ہر ہفتے</option><option value="nth">ہر ماہ (مخصوص دن)</option><option value="date">ہر ماہ (مخصوص تاریخ)</option></select></label>
+        <div class="two" id="repBox" hidden>
+          <label id="lN">کون سا<select id="aN"><option value="1">پہلا</option><option value="2">دوسرا</option><option value="3">تیسرا</option><option value="4">چوتھا</option><option value="-1">آخری</option></select></label>
+          <label id="lWd">دن<select id="aWd"></select></label>
+          <label id="lDay">تاریخ<input type="number" id="aDay" min="1" max="31" value="1"></label>
+        </div>
+        <p class="note" id="repNote" hidden>«از» اور «تا» وہ مدت ہے جس میں یہ دہرائی جائے۔ «تا» خالی ہو تو سال کے آخر تک۔</p>
+        <div class="two">
+          <label>قطار<select id="aLane"></select></label>
+          <label class="chk"><input type="checkbox" id="aAr">عنوان عربی میں ہے</label>
+        </div>
+        </details>
+        <div class="msg" id="aMsg" role="alert"></div>
+        <div class="acts">
+          <button class="btn" id="aSave" type="submit">شامل کریں</button>
+          <button class="btn ghost" id="aClear" type="button">بند کریں</button>
+          <span class="gap"></span>
+          <button class="btn ghost" id="aCopy" type="button" hidden>نقل</button>
+          <button class="btn bad" id="aDel" type="button" hidden>حذف</button>
+        </div>
+      </form>
+      <div class="find">
+        <input type="search" id="aFind" placeholder="تلاش: عنوان، زمرہ یا شعبہ" aria-label="تلاش" title="Ctrl+F">
+        <div class="seg" id="aShow"><button type="button" data-s="all" aria-pressed="true">سب</button><button type="button" data-s="next" aria-pressed="false">آنے والی</button><button type="button" data-s="rep" aria-pressed="false">دہرائی والی</button><button type="button" data-s="bad" aria-pressed="false">چھٹی پر</button></div>
+      </div>
+      <div id="aList"></div>
+    </section>
+
+    <section class="pane" id="tCat" hidden>
+      <h2>زمرے اور رنگ</h2>
+      <p class="note">رنگ کے خانے پر کلک کر کے رنگ بدلیں۔ فہرست کی یہی ترتیب پلانر کے نیچے آتی ہے۔</p>
+      <div id="cList"></div>
+      <div class="msg" id="cMsg" role="alert"></div>
+      <button class="btn" id="cAdd" type="button">نیا زمرہ</button>
+      <details class="note"><summary>انداز کا مطلب</summary>«پٹی» بھرا ہوا رنگ ہے۔ «خاکہ» سفید خانہ ہے جس کا کنارہ رنگین ہو۔ «صرف تاریخیں» میں تاریخ کے خانے رنگین ہوتے ہیں، جیسے رمضان۔ «تاریخ بھی رنگیں» سے پٹی کے ساتھ تاریخیں بھی رنگین ہوں گی، جیسے تعطیلات۔ «چھٹی شمار» والے دن تدریسی دنوں میں نہیں گنے جاتے۔</details>
+      <h2>ٹرمیں</h2>
+      <p class="note">ہر ٹرم کی مدت تاریخوں کے اوپر رنگین لکیر سے دکھتی ہے اور نیچے فہرست میں نام آتا ہے۔</p>
+      <div id="tList"></div>
+      <button class="btn" id="tAdd" type="button">نئی ٹرم</button>
+    </section>
+
+    <section class="pane" id="tHij" hidden>
+      <h2>ہجری تاریخیں</h2>
+      <label class="chk"><input type="checkbox" data-k="showHijri">ہر دن کی ہجری تاریخ دکھائیں</label>
+      <p class="note">یہ تاریخیں متوقع ہیں۔ چاند کے اعلان کے بعد مہینے کا آغاز − یا + سے ایک دن آگے پیچھے کر دیں، باقی دن خود درست ہو جائیں گے۔</p>
+      <div id="hList"></div>
+      <div class="msg" id="hMsg" role="alert"></div>
+      <label>پورے سال کا فرق (دن)<input type="number" id="sHoff" data-k="hijriOffset" min="-3" max="3"></label>
+      <p class="note" id="hNote"></p>
+      <button class="btn ghost" id="hReset" type="button">سارے مہینے حساب کے مطابق کریں</button>
+    </section>
+
+    <section class="pane" id="tSet" hidden>
+      <h2>بنیادی</h2>
+      <label>پلانر کا نام (فہرست کے لیے)<input type="text" data-k="name"></label>
+      <div class="two">
+        <label>سال<input type="number" data-k="year" min="1990" max="2100"></label>
+        <label>پہلا مہینہ<select id="sStart" data-k="startMonth"></select></label>
+        <label>ہفتے کا پہلا دن<select id="sWeek" data-k="weekStart"></select></label>
+        <label>صفحے کا سائز<select data-k="pageSize"><option value="A4">A4 افقی</option><option value="A3">A3 افقی</option><option value="Letter">Letter افقی</option><option value="Legal">Legal افقی</option></select></label>
+        <label>دنوں کے نام<select data-k="dayLang"><option value="en">انگریزی (Mon)</option><option value="ur">اردو (پیر)</option></select></label>
+        <label>مہینوں کے نام<select data-k="monthLang"><option value="en">انگریزی (JAN)</option><option value="ur">اردو (جنوری)</option></select></label>
+      </div>
+      <div class="lab">ہفتہ وار چھٹی</div>
+      <div class="days" id="sDays"></div>
+      <h2>اوپر کی تحریر</h2>
+      <label>مرکزی عنوان ({year} کی جگہ سال آئے گا)<input type="text" data-k="title"></label>
+      <label>دائیں جانب<input type="text" data-k="headerRight"></label>
+      <label>بائیں جانب<input type="text" data-k="headerLeft"></label>
+      <label>آیت یا شعار (عنوان کے نیچے)<input type="text" data-k="motto"></label>
+      <label class="chk"><input type="checkbox" data-k="mottoArabic">یہ عربی متن ہے (المصحف فونٹ)</label>
+      <div class="logo"><img id="sLogoImg" alt="" hidden><label class="btn ghost">لوگو چنیں<input type="file" id="sLogo" accept="image/png,image/jpeg,image/webp"></label><button class="btn ghost" id="sLogoX" type="button" hidden>لوگو ہٹائیں</button></div>
+      <h2>رنگ</h2>
+      <div class="swatches" id="sThemes"></div>
+      <div class="cols">
+        <label>اوپر کی پٹی<input type="color" data-k="bandColor"></label>
+        <label>عنوان<input type="color" data-k="titleColor"></label>
+        <label>سیاہ پٹی<input type="color" data-k="barColor"></label>
+        <label>چھٹی کا کالم<input type="color" data-k="offDayColor"></label>
+      </div>
+      <h2>پلانر پر کیا دکھے</h2>
+      <label class="chk"><input type="checkbox" data-k="compactSingles">ایک دن کی سرگرمیاں «اہم تاریخیں» کالم میں</label>
+      <label class="chk"><input type="checkbox" data-k="showWorkDays">تدریسی دنوں کی گنتی</label>
+      <label>کم از کم قطاریں فی مہینہ<input type="number" data-k="minLanes" min="1" max="8"></label>
+      <h2>شعبے</h2>
+      <p class="note">ایک ہی پلانر میں کئی ادارے یا شعبے رکھیں، پھر اوپر سے کوئی ایک چن کر صرف اسی کا پلانر دیکھیں یا پرنٹ کریں۔</p>
+      <div id="dList"></div>
+      <div class="add"><input type="text" id="dNew" placeholder="نئے شعبے کا نام" aria-label="نئے شعبے کا نام"><button class="btn" id="dAdd" type="button">شامل کریں</button></div>
+      <h2>پروگرام کا رنگ</h2>
+      <div class="seg" id="theme"><button type="button" data-s="auto">خودکار</button><button type="button" data-s="light">روشن</button><button type="button" data-s="dark">گہرا</button></div>
+      <h2>پلانر حذف کرنا</h2>
+      <button class="btn bad" id="bDelP" type="button">یہ پلانر حذف کریں</button>
+    </section>
+
+    <section class="pane" id="tData" hidden>
+      <h2>بیک اپ</h2>
+      <p class="note">سب کچھ خود بخود آپ کے آن لائن اکاؤنٹ میں محفوظ ہوتا ہے، اور جس دن کچھ بدلے اس دن کا بیک اپ بھی بنتا ہے۔ احتیاط کے لیے مہینے میں ایک بار فائل اپنے پاس بھی رکھ لیں۔</p>
+      <button class="btn wide" id="kSave" type="button">بیک اپ فائل محفوظ کریں</button>
+      <button class="btn ghost wide" id="kOpen" type="button">فائل سے واپس لائیں</button>
+      <details id="kBox"><summary>خودکار بیک اپ</summary><div id="kList"></div></details>
+      <h2>کہیں اور کا پلانر لانا</h2>
+      <p class="note">آف لائن پروگرام کے سب پلانر ایک ساتھ لانے ہوں تو وہاں «بیک اپ فائل محفوظ کریں» دبائیں اور وہ فائل یہاں «فائل سے واپس لائیں» سے کھولیں۔ ایک پلانر لانا ہو تو وہاں «ڈیٹا کاپی کریں» دبائیں اور یہاں چسپاں کریں۔</p>
+      <textarea id="iText" spellcheck="false" aria-label="پلانر کا ڈیٹا" placeholder="یہاں چسپاں کریں (Ctrl+V)"></textarea>
+      <div class="acts"><button class="btn" id="iNew" type="button">نیا پلانر بنا کر لائیں</button><button class="btn ghost" id="iHere" type="button">کھلے ہوئے پلانر پر لگائیں</button></div>
+      <div class="msg" id="iMsg" role="alert"></div>
+      <h2>اس پلانر کا ڈیٹا</h2>
+      <p class="note">یہی ڈیٹا آف لائن پروگرام کے «بیک اپ» میں چسپاں کریں تو پلانر وہاں بھی آ جائے گا۔</p>
+      <button class="btn ghost" id="dCopy" type="button">ڈیٹا کاپی کریں</button>
+    </section>
+  </aside>
+
+  <main>
+    <div class="bar">
+      <button class="btn ghost" id="bSide" type="button" title="خانہ چھپائیں یا دکھائیں">خانہ چھپائیں</button>
+      <label class="in" id="lvDept">شعبہ<select id="vDept"></select></label>
+      <label class="in">دکھائیں<select id="vMonth"></select></label>
+      <button class="warn" id="clashMsg" type="button" hidden></button>
+      <span class="gap"></span>
+      <div class="zoom"><button type="button" id="zIn" title="بڑا کریں (Ctrl +)" aria-label="بڑا کریں">+</button><output id="zNow">100%</output><button type="button" id="zOut" title="چھوٹا کریں (Ctrl -)" aria-label="چھوٹا کریں">−</button><button type="button" id="zWide">پوری چوڑائی</button><button type="button" id="zPage">پورا صفحہ</button></div>
+    </div>
+    <div id="stage"><div id="fit"><div id="poster"></div></div>
+      <div id="empty" hidden><p>ابھی کوئی پلانر نہیں۔</p><button class="btn" id="eNew" type="button">نیا پلانر بنائیں</button> <button class="btn ghost" id="eOpen" type="button">آف لائن پروگرام کی فائل لائیں</button></div></div>
+  </main>
+</div>
+<div id="tip" hidden></div>
+<div id="toast" role="status" hidden><span></span><button type="button" hidden></button></div>
+
+<dialog id="dlgNew"><form method="dialog" id="fNew">
+  <h2>نیا پلانر</h2>
+  <label>نام<input type="text" id="nName" required maxlength="80" placeholder="مثلاً شعبۂ حفظ 2027"></label>
+  <label>سال<input type="number" id="nYear" min="1990" max="2100" required></label>
+  <div class="lab">نمونہ زمرے</div>
+  <div class="cards" id="nPreset"></div>
+  <div class="acts"><button class="btn" type="submit">بنائیں</button><button class="btn ghost" type="button" data-close>رہنے دیں</button></div>
+</form></dialog>
+
+<dialog id="dlgDup"><form method="dialog" id="fDup">
+  <h2>نقل بنائیں</h2>
+  <label>نئے پلانر کا نام<input type="text" id="uName" required maxlength="80"></label>
+  <label>سال<input type="number" id="uYear" min="1990" max="2100" required></label>
+  <p class="note" id="uNote"></p>
+  <label class="chk" id="uHijL"><input type="checkbox" id="uHij" checked>رمضان، عیدین اور دوسری ہجری تاریخیں ہجری حساب سے آگے لے جائیں</label>
+  <label class="chk"><input type="checkbox" id="uActs" checked>سرگرمیاں بھی ساتھ لیں</label>
+  <div class="acts"><button class="btn" type="submit">بنائیں</button><button class="btn ghost" type="button" data-close>رہنے دیں</button></div>
+</form></dialog>
+
+<dialog id="dlgExp">
+  <h2>تصویر یا PDF</h2>
+  <div class="two"><label>کیا بنانا ہے<select id="eWhat"></select></label><label id="leDept">شعبہ<select id="eDept"></select></label></div>
+  <div class="cards" id="eFmt"></div>
+  <div class="msg ok" id="eMsg" role="status"></div>
+  <div class="acts"><button class="btn" id="eGo" type="button">محفوظ کریں</button><button class="btn ghost" id="eCopy" type="button">تصویر کاپی کریں</button><span class="gap"></span><button class="btn ghost" type="button" data-close>بند کریں</button></div>
+</dialog>
+
+<dialog id="dlgImp">
+  <h2>کون سے پلانر لانے ہیں؟</h2>
+  <div id="mList"></div>
+  <p class="note" id="mNote"></p>
+  <div class="acts"><button class="btn" id="mGo" type="button">لے آئیں</button><button class="btn ghost" type="button" data-close>رہنے دیں</button></div>
+</dialog>
+
+<dialog id="dlgAsk"><p id="askText"></p><div class="acts"><button class="btn bad" id="askYes" type="button">ہاں</button><button class="btn ghost" id="askNo" type="button">نہیں</button></div></dialog>
+
+<dialog id="dlgBoth"><h2>ایک ہی چیز دو لوگوں نے بدلی</h2><p class="note">اس وقت ساتھی والی تبدیلی لگی ہوئی ہے۔</p><div id="bList"></div>
+  <div class="acts"><button class="btn" id="bTheirs" type="button">ساتھی والی رہنے دیں</button><button class="btn ghost" id="bMine" type="button">میری لگائیں</button></div></dialog>
+
+<dialog id="dlgCode"><h2>بحالی کوڈ سنبھال لیں</h2>
+  <p class="note">پاسورڈ بھول جانے پر صرف یہی کوڈ کام آئے گا۔ یہ دوبارہ نہیں دکھایا جائے گا، اس لیے لکھ لیں یا فائل رکھ لیں۔</p>
+  <output class="code" id="codeOut"></output>
+  <div class="acts"><button class="btn ghost" id="codeCopy" type="button">کاپی کریں</button><button class="btn ghost" id="codeFile" type="button">فائل محفوظ کریں</button><span class="gap"></span><button class="btn" id="codeOk" type="button">میں نے محفوظ کر لیا</button></div></dialog>
+
+<dialog id="dlgMe"><h2 id="meName"></h2><p class="note">یوزر نیم: <span class="la" id="meUser"></span></p>
+  <div id="meEdit">
+    <label>آپ کا نام (صرف اس آلے پر، تبدیلیوں کے ریکارڈ میں آتا ہے)<input type="text" id="meWho" maxlength="60" placeholder="اپنا نام لکھیں"></label>
+    <details><summary>کیمپس کا نام بدلیں</summary><div class="add"><input type="text" id="meNew" maxlength="80" aria-label="کیمپس کا نام"><button class="btn" id="meSave" type="button">محفوظ کریں</button></div></details>
+    <details><summary>پاسورڈ بدلیں</summary><form id="fPass" autocomplete="on"><input class="lt" name="username" id="pUser" autocomplete="username" hidden>
+      <label>موجودہ پاسورڈ<input class="lt" id="pOld" type="password" autocomplete="current-password" required maxlength="72"></label>
+      <label>نیا پاسورڈ (کم از کم 8 حروف)<input class="lt" id="pNew" type="password" autocomplete="new-password" required minlength="8" maxlength="72"></label>
+      <p class="note">پاسورڈ بدلتے ہی باقی سب لوگ اس اکاؤنٹ سے باہر ہو جائیں گے، اور نئے پاسورڈ سے دوبارہ داخل ہوں گے۔</p><button class="btn" type="submit">پاسورڈ بدلیں</button></form></details>
+    <details id="meView"><summary>صرف دیکھنے والا پاسورڈ</summary><p class="note" id="vNote"></p><form id="fView" autocomplete="off"><label>دیکھنے کا پاسورڈ (کم از کم 8 حروف)<input class="lt" id="vPass" type="password" autocomplete="new-password" required minlength="8" maxlength="72"></label><div class="acts"><button class="btn" type="submit" id="vSet">لگائیں</button><button class="btn bad" type="button" id="vOff" hidden>بند کریں</button></div></form></details>
+    <details><summary>نیا بحالی کوڈ</summary><p class="note">پرانا بحالی کوڈ گم ہو گیا ہو تو نیا لے لیں۔ پرانا پھر کام نہیں کرے گا۔</p><button class="btn" id="meCode" type="button">نیا کوڈ بنائیں</button></details>
+  </div>
+  <div class="msg" id="meMsg" role="alert"></div>
+  <div class="acts"><button class="btn bad" id="meOut" type="button">اس آلے سے باہر نکلیں</button><span class="gap"></span><button class="btn ghost" type="button" data-close>بند کریں</button></div></dialog>
+
+<dialog id="dlgHelp">
+  <h2>پلانر کیسے چلتا ہے</h2>
+  <ol>
+    <li><b>سرگرمی جوڑیں:</b> پلانر پر تاریخ دبا کر دوسری تاریخ تک کھینچیں، پھر عنوان لکھ کر رنگ چنیں۔ ایک ایک تاریخ پر کلک بھی چلتا ہے۔</li>
+    <li><b>بدلیں یا مٹائیں:</b> کسی پٹی یا «اہم تاریخیں» کی سطر پر کلک کریں۔ غلطی ہو تو Ctrl+Z دبائیں۔</li>
+    <li><b>ایک شعبہ یا ایک مہینہ:</b> پلانر کے اوپر «شعبہ» اور «دکھائیں» سے چنیں۔</li>
+    <li><b>بھیجیں یا چھاپیں:</b> «تصویر / PDF» سے واٹس ایپ کی تصویر یا PDF بنائیں، یا «پرنٹ» دبائیں۔</li>
+    <li><b>مل کر کام:</b> ایک ہی یوزر نیم سے کئی لوگ ساتھ کام کر سکتے ہیں۔ ساتھی کی تبدیلی چند لمحوں میں خود نظر آ جاتی ہے۔</li>
+    <li><b>چاند کا فرق:</b> «ہجری» میں اس مہینے کا آغاز ایک دن آگے پیچھے کریں۔</li>
+  </ol>
+  <div class="keys"><span><kbd>Alt+N</kbd> نئی سرگرمی</span><span><kbd>Ctrl+F</kbd> تلاش</span><span><kbd>Ctrl+Z</kbd> واپس</span><span><kbd>Ctrl+Y</kbd> دوبارہ</span><span><kbd>Ctrl+P</kbd> پرنٹ</span><span><kbd>Ctrl+E</kbd> تصویر / PDF</span><span><kbd>Ctrl+S</kbd> بیک اپ فائل</span><span><kbd>F11</kbd> پوری اسکرین</span></div>
+  <p class="note" id="hVer"></p>
+  <div class="acts"><button class="btn" type="button" data-close>ٹھیک ہے</button></div>
+</dialog>
+
+<script src="render.30379c7333.js"></script>
+<script src="presets.2d34700361.js"></script>
+<script src="sheet.04d969a217.js"></script>
+<script src="logic.82d6c94930.js"></script>
+<script src="calc.1d3583ad0c.js"></script>
+<script src="cloud.4f0e9acd01.js"></script>
+<script src="merge.dad3b35a80.js"></script>
+<script src="sync.57325a3a34.js"></script>
+<script src="net.f76dabd95e.js"></script>
+<script src="fonts.12ee1f16ca.js"></script>
+<script src="disk.065ef5201a.js"></script>
+<script src="xlsx.2d4d2df67a.js"></script>
+<script src="qr.beb23b81a8.js"></script>
+<script src="x-core.deb8bbb145.js"></script>
+<script src="x-tools.4135fa8f84.js"></script>
+<script src="x-more.f2dcaa77f0.js"></script>
+<script src="app.d8770952f6.js"></script>
+</body>
+</html>

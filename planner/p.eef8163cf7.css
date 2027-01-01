@@ -1,0 +1,8 @@
+:root{color-scheme:light dark;--bg:light-dark(#f3f6f4,#0f1a15);--panel:light-dark(#fff,#18251f);--ink:light-dark(#10241a,#e6efe9);--mut:light-dark(#516459,#9fb4a8);--line:light-dark(#d5ded8,#2c3d34);--acc:light-dark(#0b6b3a,#3ccf7f)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:19px/2 "JNN","Noto Nastaliq Urdu",serif;word-spacing:.13em}
+header{background:#0b6b3a;color:#fff;padding:18px 20px 20px;text-align:center}h1{font-size:34px;font-weight:400;margin:0;line-height:1.8}header p{margin:0;opacity:.9}
+main{max-width:720px;margin:0 auto;padding:14px 16px 60px}h2{font-weight:400;font-size:25px;color:var(--acc);margin:22px 0 6px;line-height:1.8}
+article{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 16px 12px;margin:10px 0;display:flex;gap:16px;align-items:flex-start}
+time{flex:none;width:64px;text-align:center;color:var(--acc);line-height:1.5;padding-top:6px}time b{display:block;font:700 28px/1.2 "Poppins",sans-serif}
+article div{flex:1}article h3{font-weight:400;font-size:22px;margin:0;line-height:1.8}article p{margin:0;color:var(--mut);font-size:17px;line-height:1.85}
+a.go{display:inline-block;background:#0b6b3a;color:#fff;border-radius:8px;padding:2px 18px;text-decoration:none;margin-top:6px}.ar{font-family:"ALM","Amiri",serif}
